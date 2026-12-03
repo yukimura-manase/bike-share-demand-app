@@ -1,0 +1,4 @@
+# 学習 (train.py) とテストに使う追加のライブラリ
+-r requirements.txt
+matplotlib==3.11.2
+pytest

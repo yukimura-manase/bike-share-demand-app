@@ -1,0 +1,7 @@
+# アプリの実行に必要なライブラリ (Streamlit Community Cloud はこのファイルを見てインストールする)
+# 学習時と推論時で scikit-learn のバージョンがずれると、保存したモデルを読み込めないことがあるため固定する
+streamlit==1.67.0
+scikit-learn==1.9.1
+pandas==3.1.1
+numpy==2.5.4
+joblib==1.6.0

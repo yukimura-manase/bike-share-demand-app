@@ -1,0 +1,235 @@
+{
+  "trained_at": "2026-12-03T10:45:12+00:00",
+  "data": {
+    "source": "Seoul Bike Sharing Demand (UCI Machine Learning Repository, CC BY 4.0)",
+    "period": "2017-12-01 〜 2018-11-30",
+    "rows_used": 8465,
+    "rows_excluded_non_functioning": 295,
+    "split": "各月の 1〜21 日を学習用、22 日以降をテスト用 (日単位)",
+    "train_rows": 5801,
+    "test_rows": 2664
+  },
+  "features": [
+    "hour",
+    "temp",
+    "humidity",
+    "wind",
+    "rain",
+    "snow",
+    "month",
+    "day_of_week",
+    "is_weekend",
+    "is_holiday"
+  ],
+  "target": "1 時間あたりの貸出台数",
+  "metric": "MAE (平均絶対誤差)",
+  "target_mae": 150.0,
+  "model_comparison_cv": [
+    {
+      "model": "ベースライン (時刻×平日/週末の平均)",
+      "cv_mae_mean": 413.1795766308034,
+      "cv_mae_std": 16.276825908434393
+    },
+    {
+      "model": "線形回帰",
+      "cv_mae_mean": 272.84014839836,
+      "cv_mae_std": 10.792630738253903
+    },
+    {
+      "model": "ランダムフォレスト",
+      "cv_mae_mean": 115.4874319660994,
+      "cv_mae_std": 2.7370862810933243
+    },
+    {
+      "model": "勾配ブースティング",
+      "cv_mae_mean": 105.31099676460674,
+      "cv_mae_std": 2.0661337400491986
+    },
+    {
+      "model": "勾配ブースティング + 対数変換",
+      "cv_mae_mean": 108.82508872729679,
+      "cv_mae_std": 5.542932417308412
+    }
+  ],
+  "extra_weather_features_cv": {
+    "features": [
+      "hour",
+      "temp",
+      "humidity",
+      "wind",
+      "rain",
+      "snow",
+      "month",
+      "day_of_week",
+      "is_weekend",
+      "is_holiday",
+      "visibility",
+      "dew_point",
+      "solar"
+    ],
+    "cv_mae_mean": 102.8268090086917,
+    "cv_mae_std": 3.06828710268113,
+    "cv_mae_without": 104.46560135294787
+  },
+  "tuning_cv": [
+    {
+      "model": "勾配ブースティング",
+      "log_target": false,
+      "cv_mae": 104.46560135294787,
+      "params": {
+        "l2_regularization": 0.0,
+        "learning_rate": 0.05,
+        "max_iter": 300,
+        "max_leaf_nodes": 31
+      }
+    },
+    {
+      "model": "勾配ブースティング + 対数変換",
+      "log_target": true,
+      "cv_mae": 105.5602760040271,
+      "params": {
+        "l2_regularization": 0.0,
+        "learning_rate": 0.05,
+        "max_iter": 600,
+        "max_leaf_nodes": 31
+      }
+    }
+  ],
+  "chosen_model": "勾配ブースティング",
+  "best_params": {
+    "l2_regularization": 0.0,
+    "learning_rate": 0.05,
+    "max_iter": 300,
+    "max_leaf_nodes": 31
+  },
+  "cv_mae_tuned": 104.46560135294787,
+  "test": {
+    "MAE": 124.60897251839904,
+    "RMSE": 202.57925173050006,
+    "R2": 0.8921358598747761
+  },
+  "test_baseline": {
+    "MAE": 377.0269351400714,
+    "RMSE": 498.0629049209489,
+    "R2": 0.34798805088887574
+  },
+  "test_mae_by_hour": {
+    "0": 96.5,
+    "1": 79.7,
+    "2": 56.6,
+    "3": 42.0,
+    "4": 39.3,
+    "5": 35.2,
+    "6": 70.9,
+    "7": 158.2,
+    "8": 238.3,
+    "9": 109.1,
+    "10": 84.4,
+    "11": 105.7,
+    "12": 118.9,
+    "13": 129.4,
+    "14": 123.6,
+    "15": 144.4,
+    "16": 157.9,
+    "17": 167.5,
+    "18": 248.4,
+    "19": 196.8,
+    "20": 162.8,
+    "21": 166.7,
+    "22": 149.0,
+    "23": 109.5
+  },
+  "permutation_importance_mae": {
+    "hour": 296.3,
+    "temp": 220.9,
+    "month": 77.5,
+    "humidity": 71.2,
+    "day_of_week": 46.6,
+    "rain": 22.5,
+    "is_holiday": 5.6,
+    "wind": 2.1,
+    "snow": 0.8,
+    "is_weekend": 0.0
+  },
+  "monthly_typical_weather": {
+    "1": {
+      "t_min": -6.0,
+      "t_max": -0.1,
+      "humidity": 45.7,
+      "wind": 1.7
+    },
+    "2": {
+      "t_min": -5.3,
+      "t_max": 4.0,
+      "humidity": 44.4,
+      "wind": 2.2
+    },
+    "3": {
+      "t_min": 2.8,
+      "t_max": 12.3,
+      "humidity": 59.7,
+      "wind": 1.9
+    },
+    "4": {
+      "t_min": 8.3,
+      "t_max": 19.4,
+      "humidity": 51.7,
+      "wind": 1.8
+    },
+    "5": {
+      "t_min": 13.4,
+      "t_max": 23.4,
+      "humidity": 61.6,
+      "wind": 1.7
+    },
+    "6": {
+      "t_min": 18.9,
+      "t_max": 28.0,
+      "humidity": 61.2,
+      "wind": 1.7
+    },
+    "7": {
+      "t_min": 24.5,
+      "t_max": 32.9,
+      "humidity": 65.4,
+      "wind": 1.5
+    },
+    "8": {
+      "t_min": 25.7,
+      "t_max": 33.8,
+      "humidity": 61.7,
+      "wind": 1.6
+    },
+    "9": {
+      "t_min": 18.2,
+      "t_max": 26.3,
+      "humidity": 59.0,
+      "wind": 1.5
+    },
+    "10": {
+      "t_min": 7.7,
+      "t_max": 19.1,
+      "humidity": 56.7,
+      "wind": 1.3
+    },
+    "11": {
+      "t_min": 3.3,
+      "t_max": 12.5,
+      "humidity": 54.8,
+      "wind": 1.3
+    },
+    "12": {
+      "t_min": -5.8,
+      "t_max": 3.0,
+      "humidity": 50.5,
+      "wind": 1.7
+    }
+  },
+  "final_model": "勾配ブースティング (HistGradientBoostingRegressor)。評価後に全データで学習し直したもの",
+  "versions": {
+    "python": "3.12.8",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4"
+  }
+}
