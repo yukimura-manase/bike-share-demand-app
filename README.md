@@ -2,7 +2,7 @@
 
 翌日の天気予報 (最低・最高気温、湿度、風速、雨・積雪) と日付を入力すると、シェアサイクルの **0〜23 時の時間帯ごとの貸出台数の見込み** を表示する Web アプリです。自転車の再配置 (足りなくなりそうな駐輪場への補充) やスタッフの配置を、前日に決めるための目安として使います。
 
-- アプリ: (デプロイ後に URL を記入)
+- アプリ: https://bike-share-demand.streamlit.app/
 - 学習スクリプト: [`train.py`](train.py)
 - 要件定義: [`docs/requirements.md`](docs/requirements.md)
 - 開発ログ (つまずいた点と解決): [`docs/dev-log.md`](docs/dev-log.md)
@@ -92,7 +92,7 @@
 │   └── metrics.json        … 評価結果と学習時の条件 (ライブラリのバージョンなど)
 ├── reports/                … 評価の図
 ├── data/SeoulBikeData.csv  … 学習データ (CC BY 4.0)
-├── tests/                  … 前処理とモデルのテスト (pytest)
+├── tests/                  … 前処理・モデル・アプリのテスト (pytest)
 ├── docs/                   … 要件定義・開発ログ・画面の画像
 ├── requirements.txt        … アプリの実行に必要なライブラリ (バージョン固定)
 └── requirements-dev.txt    … 学習とテストに使う追加のライブラリ

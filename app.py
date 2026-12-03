@@ -10,8 +10,9 @@
 from __future__ import annotations
 
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import altair as alt
 import joblib
@@ -49,7 +50,8 @@ model = load_model()
 metrics = load_metrics()
 mae_by_hour = {int(k): v for k, v in metrics["test_mae_by_hour"].items()}
 typical = {int(k): v for k, v in metrics["monthly_typical_weather"].items()}
-default_day = date.today() + timedelta(days=1)
+# 公開先のサーバーは世界標準時 (UTC) で動くため、「明日」は日本時間 (ソウルと同じ UTC+9) で決める
+default_day = datetime.now(ZoneInfo("Asia/Tokyo")).date() + timedelta(days=1)
 tw = typical[default_day.month]  # 入力欄の初期値は、明日の月の平均的な天気にする
 
 st.title("🚲 シェアサイクル需要予報")
